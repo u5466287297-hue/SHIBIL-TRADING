@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Trading Bot Shibil</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background:#0d1117; color:white; text-align:center; }
+        .signal { font-size:2em; margin:20px; }
+        iframe { width:100%; height:500px; border:none; margin-top:20px; }
+        .btn { padding:10px 20px; margin:10px; border:none; border-radius:5px; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <h1>📈 Trading Bot Shibil</h1>
+    <p>Актив: {{ symbol }}</p>
+    <p class="signal">Сигнал: {{ signal }}</p>
+    <p>Цена: {{ price }}</p>
+    <p>RSI: {{ rsi }}</p>
+
+    <div>
+        <a href="/?symbol=EURUSD=X"><button class="btn">EUR/USD</button></a>
+        <a href="/?symbol=GBPUSD=X"><button class="btn">GBP/USD</button></a>
+        <a href="/?symbol=USDJPY=X"><button class="btn">USD/JPY</button></a>
+    </div>
+
+    <div id="chart"></div>
+    <script>
+        var data = [{
+            x: [1,2,3,4,5],
+            y: [1,3,2,4,5],
+            type: 'scatter'
+        }];
+        Plotly.newPlot('chart', data);
+    </script>
+
+    <h2>Pocket Option</h2>
+    <iframe src="https://pocketoption.com/bg/"></iframe>
+</body>
+</html>
